@@ -50,7 +50,7 @@ window.PROGRAM = {
           }
         },
         "session_id": null,
-        "generated_at": "2026-11-24T06:30:22.276461",
+        "generated_at": "2026-11-25T06:30:18.388290",
         "fatigue_signal": {
           "bent over row barbell": 1.4559410786770894,
           "chest dip assisted": 0.9375,
@@ -79,7 +79,7 @@ window.PROGRAM = {
           "recovery_debt": 15.988733291625977
         },
         "deload_state": {
-          "snapshot_date": "2026-11-23T00:00:00",
+          "snapshot_date": "2026-11-24T00:00:00",
           "deload_flag": true,
           "pre_deload_flag": false,
           "trigger_type": "fatigue",
@@ -1434,7 +1434,7 @@ window.PROGRAM = {
           }
         },
         "session_id": null,
-        "generated_at": "2026-11-24T06:30:22.276461",
+        "generated_at": "2026-11-25T06:30:18.388290",
         "fatigue_signal": {
           "bent over row barbell": 1.4559410786770894,
           "chest dip assisted": 0.9375,
@@ -1463,7 +1463,7 @@ window.PROGRAM = {
           "recovery_debt": 15.988733291625977
         },
         "deload_state": {
-          "snapshot_date": "2026-11-23T00:00:00",
+          "snapshot_date": "2026-11-24T00:00:00",
           "deload_flag": true,
           "pre_deload_flag": false,
           "trigger_type": "fatigue",
@@ -3386,7 +3386,7 @@ window.PROGRAM = {
           }
         },
         "session_id": null,
-        "generated_at": "2026-11-24T06:30:22.276461",
+        "generated_at": "2026-11-25T06:30:18.388290",
         "fatigue_signal": {
           "bent over row barbell": 1.4559410786770894,
           "chest dip assisted": 0.9375,
@@ -3415,7 +3415,7 @@ window.PROGRAM = {
           "recovery_debt": 15.988733291625977
         },
         "deload_state": {
-          "snapshot_date": "2026-11-23T00:00:00",
+          "snapshot_date": "2026-11-24T00:00:00",
           "deload_flag": true,
           "pre_deload_flag": false,
           "trigger_type": "fatigue",
@@ -4791,7 +4791,7 @@ window.PROGRAM = {
           }
         },
         "session_id": null,
-        "generated_at": "2026-11-24T06:30:22.276461",
+        "generated_at": "2026-11-25T06:30:18.388290",
         "fatigue_signal": {
           "bent over row barbell": 1.4559410786770894,
           "chest dip assisted": 0.9375,
@@ -4820,7 +4820,7 @@ window.PROGRAM = {
           "recovery_debt": 15.988733291625977
         },
         "deload_state": {
-          "snapshot_date": "2026-11-23T00:00:00",
+          "snapshot_date": "2026-11-24T00:00:00",
           "deload_flag": true,
           "pre_deload_flag": false,
           "trigger_type": "fatigue",
