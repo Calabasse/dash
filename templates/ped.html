@@ -387,6 +387,14 @@ if(!state.ancillaries) state.ancillaries=[];
 state.compounds.forEach(c=>{ if(c.anab==null){ const r=ratioFor(c.name); c.anab=r[0]; c.andro=r[1]; }
   if(c.arbind==null || typeof c.arom==='boolean') Object.assign(c, mechFor(c.name)); });
 if(!state.customIndex) state.customIndex={};
+// migrate: put back any built-in compound missing from a saved library (e.g. Sustanon,
+// 2026-12-22). Inserted after its seed predecessor so groups stay together. Deletions are
+// not recorded, so a built-in deleted on purpose also returns.
+(function(){ const have=new Set(state.compounds.map(c=>String(c.name).toLowerCase()));
+  SEED_COMPOUNDS.forEach((c,i)=>{ if(have.has(c.name.toLowerCase())) return;
+    let at=state.compounds.length;
+    for(let j=i-1;j>=0;j--){ const k=state.compounds.findIndex(x=>x.name===SEED_COMPOUNDS[j].name); if(k>=0){ at=k+1; break; } }
+    state.compounds.splice(at,0,{...c}); have.add(c.name.toLowerCase()); }); })();
 // migrate: offer the single-dose frequency once to saves made before it existed (deleting it later sticks)
 if(!state.freqSingleOffered){ if(!state.frequencies.some(f=>f.days===0)) state.frequencies.push({label:"Single dose (once)", days:0});
   state.freqSingleOffered=true; }
