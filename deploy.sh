@@ -123,5 +123,17 @@ if git diff --cached --quiet; then
   LOG "  no changes to deploy"
 else
   git commit -m "daily refresh $(date '+%Y-%m-%d %H:%M')" >/dev/null
-  git push && LOG "deployed." || LOG "  push failed — commit is local"
+  git push && LOG "pushed." || LOG "  push failed — commit is local"
+fi
+
+# 5) LIVE CHECK — a push is not a deploy. 2026-12-22: the repo went private on
+# 2026-11-11, Pages stopped serving, and this script kept logging "deployed."
+# for six weeks. Confirm the public URL answers 200; alert if not.
+LIVE_URL="https://calabasse.github.io/dash/index.html"
+LIVE_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$LIVE_URL?nc=$(date +%s)")
+if [ "$LIVE_CODE" = "200" ]; then
+  LOG "live check: $LIVE_URL -> 200. deployed."
+else
+  LOG "LIVE CHECK FAILED: $LIVE_URL -> $LIVE_CODE (site not serving)"
+  osascript -e "display notification \"Dashboard site returned $LIVE_CODE\" with title \"dash-site deploy\"" 2>/dev/null || true
 fi
